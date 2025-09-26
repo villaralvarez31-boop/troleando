@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorpresa 🎶</title>
+</head>
+<body style="display:flex;justify-content:center;align-items:center;height:100vh;background:#111;color:#fff;flex-direction:column;">
+  <h1>¡Sorpresa! 🔊</h1>
+  <p>El sonido debería sonar automáticamente...</p>
+  
+  <!-- Audio con autoplay y muted (truco para que los navegadores lo permitan) -->
+  <audio id="miSonido" src="sonido.mp3" autoplay muted></audio>
+
+  <script>
+    const sonido = document.getElementById("miSonido");
+
+    // Esperamos un poquito y quitamos el "muted"
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        sonido.muted = false;
+        sonido.play().catch(err => {
+          console.log("El navegador bloqueó el autoplay:", err);
+        });
+      }, 500); // medio segundo de delay para engañar un poco al bloqueo
+    });
+  </script>
+</body>
+</html>
+</html>
